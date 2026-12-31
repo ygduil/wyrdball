@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WYRDBALL</title>
 <meta name="claude:search" content="A pixel-art wizard sports league that plays itself. Each town has its own scenic home ground, and a map of floating islands links them. Ten teams from Runiverse towns, in hats and robes, fight over a glowing orb in hourly live games with text commentary, standings, playoffs, trades, replays and records. Dark green and candle gold, blackletter pixel lettering; also a light parchment theme.">
-<meta name="description" content="A never-ending league of Runiverse town wizards, dueling over an orb in the Pit.">
 <link rel="icon" href="icon-192.png">
 <meta property="og:title" content="WYRDBALL: a very strange league in the Runiverse">
 <meta property="og:site_name" content="WYRDBALL">
@@ -17,7 +16,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Five wizards under a starry sky: one with antlers and a candle, a horned one with a skull, Silas with his goblet and owl, a green imp with a potion, and one with a bell and a white cat.">
-<meta property="og:description" content="Locker room coups, cursed loot and a team called the Pit Slimes. A fan-made wizard league that plays itself all day, every day.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -2789,7 +2787,7 @@ document.addEventListener('click', e=>{
 $('player').addEventListener('click', e=>{ if(e.target===$('player') || e.target.closest('[data-close]')) $('player').close(); });
 $('player').addEventListener('close', ()=>{ openPlayer = ''; });
 // Save points were worked out in advance by this same code, one every ten seasons. RULES must match, so an old set is ignored.
-const RULES = 'b0618a48aeec-'+FIRST_DRAFT, LAST_SAVE_POINT = 730;
+const RULES = 'add37839f40f-'+FIRST_DRAFT, LAST_SAVE_POINT = 730;
 const pageOf = n => { const d = seeded(RULES+'/'+n); return Array.from({length:12}, ()=>Math.floor(d()*36).toString(36)).join(''); };
 const veil = (bytes, n) => { const d = seeded(n+'/'+RULES); return bytes.map(b=>b ^ Math.floor(d()*256)); };
 async function headStart(target){
