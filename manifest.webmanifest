@@ -1,0 +1,55 @@
+{
+  "id": "./",
+  "name": "WYRDBALL",
+  "short_name": "WYRDBALL",
+  "description": {
+    "Schedule": "<dd>A round starts every hour, on the hour, and its five games kick off one after another. Each lasts ${MATCH_MS/60000} minutes. Standings update when the round is over. Each day is one season of ${ROUNDS} rounds. Everyone sees the same games.</dd>",
+    "Playoffs": "<dd>After 9 rounds, the top 4 teams play the semifinals, then the championship.</dd>",
+    "Coups": "<dd>At half time, a more charismatic teammate may challenge the captain. Whoever wins stays captain after the game.</dd>",
+    "Loyalty": "<dd>Wins and captaincy raise it. Losing streaks, black marks and coups wear it down.</dd>",
+    "Trades": "<dd>After the championship, the least loyal players may ask out. Up to two trades happen each night.</dd>",
+    "Keepers": "<dd>New keepers start at 0 and improve the longer they guard one town's ring, up to their personal best.</dd>",
+    "Skills": "<dd>Every skill has a job. Strength: breakaways. Dexterity: shooting and chasing. Wisdom: catching passes and staying upright. Charisma: captains' speeches, and lifting the team after a goal. Magic: trick shots and penalties. Dark magic: tackles and stopping breakaways.</dd>",
+    "Loot": "<dd>Players find items as they go. Most add 1, 2 or 3 to a skill for as long as they are carried, food and drink restore HP on the spot, and a few are cursed. Whoever tackles a player carrying something takes it, curse and all.</dd>",
+    "Changing skills": "<dd>Skills move during a game. The crowd's cheers, a captain's speech, loot, shared traits and home luck raise them. Losing a fight or a matching teammate lowers them. Rosters show each skill as it stands, with \u25b2 or \u25bc for the change from that player's usual. Everything resets for the next game. A cursed player loses 6 HP to every hit in place of 4.</dd>",
+    "Shared traits": "<dd>Teammates who have something in common play better together. It can be a head, body, prop, rune, familiar, name, title or homeland, and it has to match exactly, colors included. Each trait shared with a teammate gives +1 to every skill, and they add up. The boost lasts while somebody who shares the trait is still in the game.</dd>",
+    "Home games": "<dd>Every team hosts four or five of its nine games. ${house} marks the home team. Now and then, their ground does one of their players a favor for the rest of the game. Each ground has its own, listed on the Map. The playoffs are at the Pit, so nobody has the edge.</dd>",
+    "The Night Owl": "<dd>After the championship, Whitwell prints the strangest stories of the day. Each issue stays up until the next one comes out.</dd>",
+    "Prophecies": "<dd>Between the championship and the next first kickoff, foretell five games, the champion and one riddle. A perfect night is 10 points. They stay on this device and change nothing in the league.</dd>",
+    "Draft Night": "<dd>Every Wednesday ends with a draft. Teams keep their captain and keeper and redraft the rest, in place of that night's trades.</dd>",
+    "Knockouts": "<dd>Every hit in a fight costs 4 HP. Everyone starts on ${START_HP}. At 0 a player is out for the rest of the game, and back for the next.</dd>",
+    "Warned": "<dd>A warned player has fouled someone. Fouling the same opponent again means a black mark: out until half time, or out for good in the second half.</dd>",
+    "Scoring": "<dd>A shot through the ring scores points, and a better one scores more. A trick shot can bend the orb on its way.</dd>",
+    "Passes": "<dd>Three passes set up a good shot. The diamonds on the scoreboard keep count.</dd>",
+    "Fouls": "<dd>Three team fouls hand the other side a penalty shot.</dd>",
+    "Commentary": "<dd>You get the key plays. Turn on Every play for all of it.</dd>",
+    "Listen": "<dd>Tap the speaker above the commentary and your device reads the game aloud. It keeps going on other pages. The screen stays on while you listen, because the voice stops if your phone locks.${screenNote ? ` Your screen right now: ${screenNote}.` : ''} If you hear nothing, check the volume and the silent switch.</dd>",
+    "Your team": "<dd>Follow a team on the Teams page, and its game opens first when it plays.</dd>",
+    "Links": "<dd>Every page has its own address. A link to a game works until the end of the next season.</dd>"
+  },
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1512",
+  "theme_color": "#14251f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
