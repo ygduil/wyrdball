@@ -8,11 +8,16 @@
 <meta name="claude:search" content="A pixel-art wizard sports league that plays itself. Each town has its own scenic home ground, and a map of floating islands links them. Ten teams from Runiverse towns, in hats and robes, fight over a glowing orb in hourly live games with text commentary, standings, playoffs, trades, replays and records. Dark green and candle gold, blackletter pixel lettering; also a light parchment theme.">
 <meta name="description" content="A never-ending league of Runiverse town wizards, dueling over an orb in the Pit.">
 <link rel="icon" href="icon-192.png">
-<meta property="og:title" content="WYRDBALL">
-<meta property="og:description" content="A never-ending league of Runiverse town wizards, dueling over an orb in the Pit. Games every hour, on the hour.">
+<meta property="og:title" content="WYRDBALL: a very strange league in the Runiverse">
+<meta property="og:site_name" content="WYRDBALL">
 <meta property="og:type" content="website">
-<meta property="og:image" content="preview.png">
-<meta property="og:image:alt" content="The WYRDBALL map: ten floating wizard towns around the Pit.">
+<meta property="og:url" content="https://ygduil.github.io/wyrdball/">
+<meta property="og:image" content="https://ygduil.github.io/wyrdball/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five wizards under a starry sky: one with antlers and a candle, a horned one with a skull, Silas with his goblet and owl, a green imp with a potion, and one with a bell and a white cat.">
+<meta property="og:description" content="Locker room coups, cursed loot and a team called the Pit Slimes. A fan-made wizard league that plays itself all day, every day.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -479,7 +484,7 @@ details h4 { margin:14px 0 2px; font-size:13px; font-weight:500; color:var(--mid
 .inner > .bar button:not([aria-pressed="true"]), .inner > div:not(.bar) > button { background:var(--card); }
 #help, #share { min-width:36px; padding:2px 8px; font-size:15px; line-height:1; } #league #share, #league #help { margin-right:-16px; } #listen { padding-inline:9px; }
 #share svg, [data-share] svg, #listen svg { display:inline-block; width:16px; height:16px; vertical-align:-3px; } #help[aria-current] { background:var(--ink); border-color:var(--ink); color:var(--card); }
-@media (max-width:820px) { #league #help { margin-right:-6px; } #help { flex-shrink:0; } #panel-hdr { gap:5px; } #listen { min-width:36px; } }
+@media (max-width:820px) { #league #share { margin-right:-6px; } #league #help { margin-right:0; } #help, #share { flex-shrink:0; } #panel-hdr { gap:5px; } #listen { min-width:36px; } }
 @media (max-width:388px) { #panel-hdr { gap:4px; } #panel-hdr button { padding-inline:5px; } #listen { min-width:32px; } }
 .arbiter { display:grid !important; grid-template-columns:auto minmax(0,1fr); gap:12px 18px; align-items:center; } .arbiter .face.art { width:162px; height:132px; } .arbiter > .silas { justify-self:center; }
 @media (max-width:820px) { .arbiter .face.art { width:108px; height:88px; } .arbiter > .silas { width:80px !important; height:80px !important; } }
@@ -488,6 +493,9 @@ details h4 { margin:14px 0 2px; font-size:13px; font-weight:500; color:var(--mid
 .pn .link, .squad .link, .drafted .link { text-align:left; white-space:normal; }
 .squad { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
 @media (max-width:360px) { #player .top { gap:10px; } #player .top .face.art { width:81px; height:66px; } #player .top h2 { font-size:17px; } }
+/* tablets: the season and countdown stay on two tidy lines */
+@media (min-width:821px) { .when { white-space:nowrap; } }
+@media (min-width:821px) and (max-width:1080px) { #league { column-gap:18px; } #nav button { padding-inline:7px; } #league h1 { font-size:0; gap:0; } }
 /* the tour: the page dims, the stop stays lit, and Whitwell's card keeps clear of it */
 #tour { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:none; color:var(--ink); overflow:hidden; }
 #tour::backdrop { background:none; } #tour.plain { background:rgba(5,11,9,.8); }
@@ -511,9 +519,9 @@ details h4 { margin:14px 0 2px; font-size:13px; font-weight:500; color:var(--mid
     <button type="button" data-go="live">Live</button><button type="button" data-go="map">Map</button><button type="button" data-go="table">Standings</button><button type="button" data-go="results">Results</button><button type="button" data-go="teams">Teams</button><button type="button" data-go="records">Records</button>
   </nav>
   <div class="when"><div id="lg-l">—</div><div id="lg-r"></div></div>
-  <button id="share" class="desk" type="button" data-share aria-label="Share Wyrdball" title="Share Wyrdball"></button>
+  <button id="share" type="button" data-share aria-label="Share Wyrdball" title="Share Wyrdball"></button>
   <button id="help" type="button" data-go="help" aria-label="How it works" title="How it works">?</button>
-  <button id="mode" type="button"></button>
+  <button id="mode" class="desk" type="button"></button>
 </header>
 <div id="announce" class="vh" role="status"></div>
 <main id="content" tabindex="-1">
@@ -2312,7 +2320,7 @@ $('share').innerHTML = SHARE;
 const SITE = () => location.origin+location.pathname.replace(/index\.html$/,'');
 // the phone's own share menu where there is one, otherwise copy it. A shared game never gives away the score.
 async function sendOut(b, title, text, url = SITE(), linkOnly){
-  if(navigator.share){ try{ await navigator.share({ title, text, url }); return; }catch(e){ if(e.name==='AbortError') return; } }
+  if(navigator.share){ try{ await navigator.share(linkOnly && !text ? { url } : { title, text, url }); return; }catch(e){ if(e.name==='AbortError') return; } }
   const done = linkOnly ? 'Link copied' : 'Score copied', all = linkOnly ? url : `${text}\n${url}`;
   try{ await navigator.clipboard.writeText(all); }catch(e){ prompt('Copy this to share it:', all); return; }
   say(''); setTimeout(()=>say(done), 50); if(b.dataset.busy) return; const old = b.innerHTML; b.dataset.busy = 1; b.innerHTML = b.id ? deco('✓') : done; setTimeout(()=>{ b.innerHTML = old; delete b.dataset.busy; }, 2000);
@@ -2320,11 +2328,11 @@ async function sendOut(b, title, text, url = SITE(), linkOnly){
 document.addEventListener('click', e=>{
   const b = e.target.closest('[data-share]'); if(!b) return;
   if(b.dataset.share==='game' && openGame){ const m = seasonOf(openGame.n).rounds[openGame.r][openGame.i]; return void sendOut(b, 'WYRDBALL', `${m.T1} v ${m.T2}, Season ${openGame.n}. Watch the replay:`, SITE()+route(), true); }
-  sendOut(b, 'WYRDBALL', 'WYRDBALL: ten wizard towns, one orb, and a league that never stops. Games every hour, on the hour.', SITE(), true);
+  sendOut(b, 'WYRDBALL', '', SITE(), true);          // the link's own preview says the rest
 });
 function helpPage(){
   const device = alertButton()+installHelp();
-  return `<h2 class="title" id="help-title" tabindex="-1">How it works</h2><p>Wyrdball plays itself. Ten towns, one orb, a ring at each end of the Pit, and a new season every day.</p><div class="bar"><button type="button" data-share>${SHARE} Share Wyrdball</button><button type="button" data-tour>Take the tour</button></div>
+  return `<h2 class="title" id="help-title" tabindex="-1">How it works</h2><p>Wyrdball plays itself. Ten towns, one orb, a ring at each end of the Pit, and a new season every day.</p><div class="bar"><button type="button" data-share>${SHARE} Share Wyrdball</button><button type="button" data-tour>Take the tour</button><button type="button" data-mode>${modeText()}</button></div>
     <section class="card w6"><h3>Watching a game</h3><dl class="rules"><dt>Scoring</dt><dd>A shot through the ring scores points, and a better one scores more. A trick shot can bend the orb on its way.</dd><dt>Passes</dt><dd>Three passes set up a good shot. The diamonds on the scoreboard keep count.</dd><dt>Fouls</dt><dd>Three team fouls hand the other side a penalty shot.</dd><dt>Warned</dt><dd>A warned player has fouled someone. Fouling the same opponent again means a black mark: out until half time, or out for good in the second half.</dd><dt>Knockouts</dt><dd>Every hit in a fight costs 4 HP. Everyone starts on ${START_HP}. At 0 a player is out for the rest of the game, and back for the next.</dd><dt>Commentary</dt><dd>You get the key plays. Turn on Every play for all of it.</dd><dt>Listen</dt><dd>Tap the speaker above the commentary and your device reads the game aloud. It keeps going on other pages. The screen stays on while you listen, because the voice stops if your phone locks.${screenNote ? ` Your screen right now: ${screenNote}.` : ''} If you hear nothing, check the volume and the silent switch.</dd><dt>Your team</dt><dd>Follow a team on the Teams page, and its game opens first when it plays.</dd></dl></section>
     <section class="card w6"><h3>The league</h3><dl class="rules"><dt>Schedule</dt><dd>A round starts every hour, on the hour, and its five games kick off one after another. Each lasts ${MATCH_MS/60000} minutes. Standings update when the round is over. Each day is one season of ${ROUNDS} rounds. Everyone sees the same games.</dd><dt>Playoffs</dt><dd>After 9 rounds, the top 4 teams play the semifinals, then the championship.</dd><dt>Home games</dt><dd>Every team hosts four or five of its nine games. ${house} marks the home team. Now and then, their ground does one of their players a favor for the rest of the game. Each ground has its own, listed on the Map. The playoffs are at the Pit, so nobody has the edge.</dd><dt>Coups</dt><dd>At half time, a more charismatic teammate may challenge the captain. Whoever wins stays captain after the game.</dd><dt>Loyalty</dt><dd>Wins and captaincy raise it. Losing streaks, black marks and coups wear it down.</dd><dt>Trades</dt><dd>After the championship, the least loyal players may ask out. Up to two trades happen each night.</dd><dt>Draft Night</dt><dd>Every Wednesday ends with a draft. Teams keep their captain and keeper and redraft the rest, in place of that night's trades.</dd><dt>The Night Owl</dt><dd>After the championship, Whitwell prints the strangest stories of the day. Each issue stays up until the next one comes out.</dd><dt>Prophecies</dt><dd>Between the championship and the next first kickoff, foretell five games, the champion and one riddle. A perfect night is 10 points. They stay on this device and change nothing in the league.</dd><dt>Links</dt><dd>Every page has its own address. A link to a game works until the end of the next season.</dd></dl></section>
     <section class="card "><h3>Wizards</h3><dl class="rules"><dt>Skills</dt><dd>Every skill has a job. Strength: breakaways. Dexterity: shooting and chasing. Wisdom: catching passes and staying upright. Charisma: captains' speeches, and lifting the team after a goal. Magic: trick shots and penalties. Dark magic: tackles and stopping breakaways.</dd><dt>Changing skills</dt><dd>Skills move during a game. The crowd's cheers, a captain's speech, loot, shared traits and home luck raise them. Losing a fight or a matching teammate lowers them. Rosters show each skill as it stands, with ▲ or ▼ for the change from that player's usual. Everything resets for the next game. A cursed player loses 6 HP to every hit in place of 4.</dd><dt>Keepers</dt><dd>New keepers start at 0 and improve the longer they guard one town's ring, up to their personal best.</dd><dt>Loot</dt><dd>Players find items as they go. Most add 1, 2 or 3 to a skill for as long as they are carried, food and drink restore HP on the spot, and a few are cursed. Whoever tackles a player carrying something takes it, curse and all.</dd><dt>Shared traits</dt><dd>Teammates who have something in common play better together. It can be a head, body, prop, rune, familiar, name, title or homeland, and it has to match exactly, colors included. Each trait shared with a teammate gives +1 to every skill, and they add up. The boost lasts while somebody who shares the trait is still in the game.</dd></dl></section>
@@ -2385,11 +2393,12 @@ function picksReport(n, w){         // for a season that is under way, or over f
     over ? `<div class="bar" style="margin-bottom:0"><button type="button" data-brag="${n}">Share my score</button></div>` : ''}</section>`;
 }
 function picksForm(w){
-  const n = openFor(w), P = picks[n] || { g:[] }, first = early(), rows = first ? TEAMS.map(t=>({ t })) : table(getSeason(w.n).rounds, 9), left = 7-made(picks[n]);
+  const n = openFor(w), P = picks[n] || { g:[] }, first = early(), S = first ? null : getSeason(w.n), last4 = first ? [] : S.rounds[9].flatMap(m=>[m.T1, m.T2]), rank = t => t===S.champion ? 0 : S.rounds[9].some(m=>m.winner===t) ? 1 : last4.includes(t) ? 2 : 3,
+    rows = first ? TEAMS.map(t=>({ t })) : [...table(S.rounds, 9)].sort((a,b)=>rank(a.t)-rank(b.t)), left = 7-made(picks[n]);
   const place = ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'];
-  const form = t => { if(first) return TOWNS[t].order; const k = rows.findIndex(x=>x.t===t), x = rows[k]; return `${place[k]} today, ${x.w}-${x.l}-${x.d}${vh(' wins, losses, ties')}`; };
+  const form = t => { if(first) return TOWNS[t].order; const k = rows.findIndex(x=>x.t===t), x = rows[k]; return `${['Champions','Runners-up','Semifinalists'][rank(t)] || place[k]}, ${x.w}-${x.l}-${x.d}${vh(' wins, losses, ties')}`; };
   const side = (k, t) => `<button type="button" class="omen" data-call="${k}" data-to="${t}" aria-pressed="${P.g[k]===t}"><span>${label(t)}</span><span class="sub">${form(t)}</span></button>`;
-  return `<section class="card"><h3>Five games, 1 point each</h3><p class="sub">Every team appears once. If a game ends in a tie, nobody gets the point.</p>${
+  return `<section class="card"><h3>Five games, 1 point each</h3><p class="sub">Every team appears once. If a game ends in a tie, nobody gets the point.${first ? '' : ' Under each name is how today ended, with its record before the playoffs.'}</p>${
     cardFor(n).map((x,k)=>`<div class="pair" role="group" aria-labelledby="pair-${k}"><div class="sub" id="pair-${k}">${fromTime(n, x.r)}</div>${side(k, x.a)}${side(k, x.b)}</div>`).join('')}</section>
     <section class="card w7"><h3 id="who-wins">Who wins it all? 3 points</h3><div class="omens" role="group" aria-labelledby="who-wins">${rows.map(x=>`<button type="button" class="omen" data-call="c" data-to="${x.t}" aria-pressed="${P.c===x.t}"><span>${label(x.t)}</span></button>`).join('')}</div></section>
     <section class="card w5"><h3>One riddle, 2 points</h3><p id="riddle">${riddleFor(n)[0]}</p><div class="pair" role="group" aria-labelledby="riddle">${[[1,'Yes'],[0,'No']].map(([v,text])=>`<button type="button" class="omen" data-call="q" data-to="${v}" aria-pressed="${P.q===v}">${text}</button>`).join('')}</div></section>
@@ -2493,7 +2502,7 @@ function writeUp(n, S, games, { fights, misses, snacks, legends }){
     add(Math.min(94, 43+(b.s-10)*7), b.g, b.p, one([`${b.p} stops ${b.s}`,`Nothing gets past ${b.p}`,`${b.s} saves for ${b.p}`]), `${b.p} made ${b.s} saves for the ${teamOf(b.p)} ${at(b.g)}. ${ending(b.g.m, teamOf(b.p))} ${one(['The orb has filed a complaint.','No keeper had a better day.','The ring sent flowers.'],1)}`); }
   { const c = wins.filter(g=>!lo(g.m)); if(c.length){ const g = most(c, g=>hi(g.m)), m = g.m, t = won(m), k = LG.goal[t].p; add(46+c.length*5, g, k, one([`${lost(m)} shut out`,`Zero`,`${t} give up nothing`]), `The ${lost(m)} did not score against the ${t} ${at(g)}. It finished ${sc(m)}.${m.stats[k]?.saves ? ` ${k} made ${m.stats[k].saves} save${m.stats[k].saves===1?'':'s'}.` : ''}${c.length>1 ? ` It was one of ${c.length} shutouts today.` : ''}`); } }
   { const g = games.find(g=>g.sudden && g.r<10); if(g) add(84, g, best(g.m,'pts',won(g.m)), one(['Semifinal goes to sudden death','The bell rings, nobody leaves']), `The ${won(g.m)} and the ${lost(g.m)} were level at the final bell, so they kept going. The ${won(g.m)} scored first and went on to the championship.`); }
-  if(rows[0].w===9) add(98, null, LG.caps[rows[0].t], `${rows[0].t} win all nine`, `Nine rounds, nine wins. Nobody laid a glove, a wand or a familiar on the ${rows[0].t}. ${S.champion===rows[0].t ? 'Then they won the championship too.' : `It bought them nothing: the ${S.champion} are the champions.`}`);
+  if(rows[0].w===9) add(98, null, LG.caps[rows[0].t], S.champion===rows[0].t ? `A perfect season for the ${rows[0].t}` : `Perfect ${rows[0].t} fall in the ${S.rounds[9].some(m=>m.winner===rows[0].t) ? 'championship' : 'semifinals'}`, `Nine rounds, nine wins. Nobody laid a glove, a wand or a familiar on the ${rows[0].t}. ${S.champion===rows[0].t ? 'Then they won the championship too.' : `Then came the playoffs. The ${S.champion} are the champions.`}`);
   if(!rows[9].w) add(90, null, LG.caps[rows[9].t], `${rows[9].t} go winless`, `The ${rows[9].t} played nine rounds and won none of them${rows[9].d ? `, though they did tie ${rows[9].d===1 ? 'one' : rows[9].d}` : ''}. Tomorrow is a new season. They have asked how soon it starts.`);
   { const g = wins.find(g=>g.r<9 && won(g.m)===rows[9].t && lost(g.m)===rows[0].t); if(g) add(88, g, best(g.m,'pts',rows[9].t), 'Last place beats first place', `The ${rows[9].t} finished bottom of the table. The ${rows[0].t} finished top. When they met ${at(g)}, the ${rows[9].t} won ${sc(g.m)}. The Bastion is studying it.`); }
   { const k = Object.keys(fights).sort((x,y)=>fights[y]-fights[x] || x.localeCompare(y))[0]; if(k && fights[k]>=3){ const [a,b] = k.split('|'); add(38+(fights[k]-3)*10, null, a, one([`${a} and ${b}: it goes on`,`The feud of the day`,`${a} v ${b}, again`]), `${a} and ${b} fought ${fights[k]} times today. ${one(['Neither will say what it is about.','Each says the other cast first.','They have been given separate cauldrons.'],1)}`); } }
@@ -2747,7 +2756,9 @@ $('page').addEventListener('click', async e=>{
   else if(await Notification.requestPermission()==='granted') store.set('wyrdball-alerts','on');
   render();
 });
-const modeLabel = () => { $('mode').innerHTML = deco(isDark() ? '☀\uFE0E' : '☾')+vh(`Switch to ${isDark()?'light':'dark'} mode`); };
+const modeText = () => isDark() ? 'Light mode' : 'Dark mode';
+const modeLabel = () => { document.querySelectorAll('[data-mode]').forEach(b=>b.textContent = modeText()); $('mode').innerHTML = deco(isDark() ? '☀\uFE0E' : '☾')+vh(`Switch to ${isDark()?'light':'dark'} mode`); };
+document.addEventListener('click', e=>{ if(e.target.closest('[data-mode]')) $('mode').click(); });
 $('mode').addEventListener('click', ()=>{
   document.documentElement.dataset.theme = isDark() ? 'light' : 'dark';
   store.set('wyrdball-theme', document.documentElement.dataset.theme); modeLabel(); paintLogo(); render();
@@ -2778,7 +2789,7 @@ document.addEventListener('click', e=>{
 $('player').addEventListener('click', e=>{ if(e.target===$('player') || e.target.closest('[data-close]')) $('player').close(); });
 $('player').addEventListener('close', ()=>{ openPlayer = ''; });
 // Save points were worked out in advance by this same code, one every ten seasons. RULES must match, so an old set is ignored.
-const RULES = '2ec7c775c6cd-'+FIRST_DRAFT, LAST_SAVE_POINT = 730;
+const RULES = 'b0618a48aeec-'+FIRST_DRAFT, LAST_SAVE_POINT = 730;
 const pageOf = n => { const d = seeded(RULES+'/'+n); return Array.from({length:12}, ()=>Math.floor(d()*36).toString(36)).join(''); };
 const veil = (bytes, n) => { const d = seeded(n+'/'+RULES); return bytes.map(b=>b ^ Math.floor(d()*256)); };
 async function headStart(target){
