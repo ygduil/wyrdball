@@ -1969,12 +1969,28 @@ const shortName = memo({}, full => { const end = n => / of the /.test(n) ? n.spl
   return DB.filter(p=>end(p.n)===s).length>1 ? full : s; });
 function named(lines){
   const met = new Set();
-  return lines.map(e=>({ ...e, msg:e.msg.replace(/(<span class="t[ab]">)(.*?)('s)?(<\/span>)/g, (all, open, name, own, close)=>{
+  return lines.map(e=>({ ...e, msg:plainly(e.msg).replace(/(<span class="t[ab]">)(.*?)('s)?(<\/span>)/g, (all, open, name, own, close)=>{
     if(!ROW[name]) return all;
     const first = !met.has(name); met.add(name);
     return open + (first ? fullName(name) : e.cls==='score' ? name : shortName(name)) + (own||'') + close;
   }) }));
 }
+// PLAIN WORDS  The last step before a line is shown or read aloud: what happened, said plainly.
+const PLAINLY = [
+  [/breaks away with nothing ahead but the .*?' ring!/, 'breaks away for a clear shot!'], [/drags the run down with something dark and quick\./, 'stops the breakaway just in time!'],
+  [/bends the orb with a word\./, 'tries a trick shot.'], [/raises a ward\./, 'braces for the shot.'], [/(makes a quick play|sends it)!/, 'shoots!'], [/winds up — looking for an opening!/, 'tries an early shot!'],
+  [/takes the orb and hurls it\./, 'takes the orb and throws a pass.'], [/ receives!/, ' catches it!'], [/ intercepts!/, ' intercepts it!'],
+  [/picks the orb out of the air\./, 'intercepts a pass.'], [/has the orb and is looking for a gap\.|reels in the pass\./, 'catches a pass.'], [/^The orb finds (.*)\.$/, '$1 catches a pass.'],
+  [/ brings down (.*) and takes the orb\./, ' tackles $1 and takes the orb.'],
+  [/^Some obvious hexing from (.*) results in a foul\./, '$1 is called for a foul.'],
+  [/start trading spells\./, 'start a fight.'], [/trade spells\./, 'fight.'], [/Nobody lands a thing\./, 'Neither lands a hit.'], [/more spells go wide\./, 'more spells miss.'],
+  [/steps onto the center sigil for a penalty shot\./, 'steps up for a penalty shot.'], [/ clears the (.*' ring)\./, ' has to leave the $1 open.'], [/The penalty sails wide\./, 'The penalty shot misses.'], [/lines up their trajectory\.\.\. and hurls the orb!/, 'takes the penalty shot!'],
+  [/The orb is conjured from the center sigil!/, 'The orb is launched from the center!'],
+  [/Both captains call their wizards in close\./, 'Both captains give a speech.'], [/says it plainly, and it lands\.|gives a speech, and it lands\./, 'fires up the team with a speech.'], [/give speeches\. Both land\./, 'both fire up their teams with a speech.'],
+  [/both start with a riddle and forget the answer\./, 'both give speeches that fall flat.'], [/starts with a riddle and forgets the answer\./, 'gives a speech that falls flat.'],
+  ['* H E X *', '* S M A S H *'],
+];
+const plainly = msg => PLAINLY.reduce((m,[a,b])=>m.replace(a,b), msg);
 // SETTING OUT  The opening always runs ground, captains, keepers, crowd, rivalry, traits. Lines trade places but each slot keeps its own moment, so nothing shows early.
 const PRE = [/ vs /, /^Tonight's ground/, /^Your captains are/, /' keeper: /, null, /^Rivalry match/, /^🤝/];
 function setOut(lines, log, short){
